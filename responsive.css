@@ -1,0 +1,41 @@
+@media(max-width:480px){
+  .container{padding-inline:1rem}
+  .form__row{grid-template-columns:1fr}
+  .grid,.grid-dense{grid-template-columns:1fr}
+  .admin-wrap{padding:1.25rem 1rem}
+  .hero__stat{padding:.65rem 1.25rem}
+  .curie-panel{width:calc(100vw - 2rem);max-height:70vh}
+  .curie-fab::after{display:none}
+  .toast-container{right:1rem}
+}
+@media(max-width:768px){
+  .topbar{padding-inline:1rem}
+  .topbar__nav{display:none}
+  .burger{display:flex}
+  .hero{padding:3.5rem 1.5rem 3rem}
+  .hero__cta{flex-direction:column;align-items:center}
+  .hero__stats{gap:0}
+  .hero__stat{padding:.65rem 1.5rem}
+  .section{padding:2.5rem 1.5rem}
+  .catalog-layout{padding:1.25rem}
+  .curie-panel{width:calc(100vw - 2rem);max-height:70vh}
+  .curie-banner{grid-template-columns:1fr}
+  .curie-banner__emoji{display:none}
+  .footer{padding:2rem 1.5rem}
+}
+@media(max-width:900px){
+  .catalog-layout{grid-template-columns:1fr}
+  .catalog-sidebar{position:static;max-height:none}
+  .detail-hero{grid-template-columns:1fr}
+  .detail-photo{min-height:240px}
+  .detail-body{grid-template-columns:1fr}
+}
+@media(min-width:1024px){
+  .grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+  .section{padding:4rem 2rem}
+}
+@media print{
+  .topbar,.curie-fab-wrap,.drawer,.drawer-overlay,.toast-container,.detail-modal__close,.card__fav,.card__curie-btn{display:none!important}
+  .page{display:block!important}
+  body{background:white;color:black}
+}

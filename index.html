@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Pioneiras — Catálogo educativo de mulheres que mudaram o mundo, com IA Curie integrada">
+<meta name="theme-color" content="#8B1A4A">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://pioneiras.app">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pioneiras — Descobertas que Mudaram o Mundo">
+<meta property="og:description" content="Catálogo educativo de mulheres que transformaram a ciência, tecnologia e medicina.">
+<meta property="og:image" content="https://pioneiras.app/assets/images/og-image.jpg">
+<meta property="og:url" content="https://pioneiras.app">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pioneiras ✦ Descobertas que Mudaram o Mundo">
+<meta name="twitter:description" content="Catálogo educativo de mulheres que transformaram a ciência, tecnologia e medicina.">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Pioneiras","description":"Catálogo educativo de descobertas feitas por mulheres ao longo da história","url":"https://pioneiras.app","inLanguage":"pt-BR","potentialAction":{"@type":"SearchAction","target":"https://pioneiras.app/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<title>Pioneiras ✦ Descobertas que Mudaram o Mundo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="variables.css">
+<link rel="stylesheet" href="reset.css">
+<link rel="stylesheet" href="layout.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="pages.css">
+<link rel="stylesheet" href="responsive.css">
+</head>
+<body class="app">
+<div id="page-announcer" aria-live="polite" aria-atomic="true" class="sr-only"></div>
+<a href="#main" class="skip-link">Pular para conteúdo principal</a>
+<div id="toasts" class="toast-container" aria-label="Notificações"></div>
+
+<!-- DRAWER -->
+<div id="drawer-overlay" class="drawer-overlay" aria-hidden="true"></div>
+<nav id="drawer" class="drawer" role="dialog" aria-modal="true" aria-label="Menu de navegação" hidden>
+  <div class="drawer__header">
+    <span class="drawer__logo" aria-hidden="true">✦ Pioneiras</span>
+    <button class="icon-btn" data-action="close-drawer" aria-label="Fechar menu">✕</button>
+  </div>
+  <button class="drawer__nav-item" data-action="nav" data-page="home">Início</button>
+  <button class="drawer__nav-item" data-action="nav" data-page="catalog">Catálogo</button>
+  <button class="drawer__nav-item" data-action="nav" data-page="favorites">♥ Favoritos</button>
+  <button class="drawer__nav-item" data-action="nav" data-page="about">Sobre</button>
+  <button class="drawer__nav-item" data-action="nav" data-page="admin" data-admin-only hidden>⚙ Admin</button>
+  <div class="drawer__footer">
+    <button class="btn btn--ghost btn--sm" data-action="toggle-theme" aria-label="Alternar tema">☀ Tema</button>
+    <button class="btn btn--red btn--sm" id="d-logout-btn" data-action="logout" hidden>↩ Sair</button>
+  </div>
+</nav>
+
+<!-- TOPBAR -->
+<header class="topbar" role="banner">
+  <button class="topbar__logo" data-action="nav" data-page="home" aria-label="Pioneiras — Página inicial">
+    <span class="topbar__logo-dot" aria-hidden="true">✦</span>Pioneiras
+  </button>
+  <nav class="topbar__nav" aria-label="Navegação principal">
+    <button class="nav-item" data-action="nav" data-page="home"      data-page-key="home"      aria-current="page">Início</button>
+    <button class="nav-item" data-action="nav" data-page="catalog"   data-page-key="catalog"   aria-current="false">Catálogo</button>
+    <button class="nav-item" data-action="nav" data-page="favorites" data-page-key="favorites" aria-current="false">♥ Favoritos</button>
+    <button class="nav-item" data-action="nav" data-page="about"     data-page-key="about"     aria-current="false">Sobre</button>
+    <button class="nav-item" id="nav-admin" data-action="nav" data-page="admin" data-page-key="admin" aria-current="false" data-admin-only hidden>⚙ Admin</button>
+  </nav>
+  <div class="topbar__right">
+    <button class="icon-btn" id="theme-btn" data-action="toggle-theme" aria-label="Alternar tema">☀</button>
+    <div id="auth-btns" style="display:flex;gap:.4rem">
+      <button class="btn btn--ghost btn--sm" data-action="open-auth" data-tab="login">Entrar</button>
+      <button class="btn btn--rose btn--sm"  data-action="open-auth" data-tab="register">Cadastrar</button>
+    </div>
+    <div id="user-wrap" class="user-chip-wrap" hidden>
+      <button class="user-chip" id="u-chip" data-action="toggle-user-menu" aria-haspopup="true" aria-expanded="false" aria-label="Menu do usuário">
+        <div class="user-avatar" id="u-av" aria-hidden="true"></div>
+        <span id="u-name"></span><span aria-hidden="true"> ▾</span>
+      </button>
+      <div class="dropdown" id="u-dd" role="menu">
+        <div class="dropdown__info"><div class="dropdown__name" id="dd-name"></div><div class="dropdown__email" id="dd-email"></div></div>
+        <button class="dropdown__item" id="dd-admin-item" data-action="nav" data-page="admin" role="menuitem" data-admin-only hidden>⚙ Admin</button>
+        <button class="dropdown__item" data-action="open-profile" role="menuitem">👤 Meu Perfil</button>
+        <button class="dropdown__item dropdown__item--danger" data-action="logout" role="menuitem">↩ Sair</button>
+      </div>
+    </div>
+    <button class="burger" id="burger" data-action="open-drawer" aria-label="Abrir menu" aria-expanded="false" aria-controls="drawer">
+      <span class="burger__line"></span><span class="burger__line"></span><span class="burger__line"></span>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="main" tabindex="-1">
+
+<!-- HOME -->
+<div id="page-home" class="page page--active" role="region" aria-label="Página inicial">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__eyebrow" aria-hidden="true">✦ Catálogo com IA Curie</div>
+    <h1 id="hero-title" class="hero__title">Descobertas que <em>Mudaram</em> o Mundo</h1>
+    <p class="hero__subtitle">Conheça as mulheres que transformaram a ciência, medicina, tecnologia e artes — com a IA Curie pesquisando em tempo real.</p>
+    <div class="hero__search" role="search">
+      <span class="hero__search-icon" aria-hidden="true">🔍</span>
+      <label for="hero-search-inp" class="sr-only">Buscar pioneiras ou descobertas</label>
+      <input type="search" id="hero-search-inp" placeholder="Buscar por nome, descoberta, área..." autocomplete="off">
+    </div>
+    <div class="hero__cta">
+      <button class="btn btn--hero" data-action="nav" data-page="catalog">✦ Explorar Catálogo</button>
+      <button class="btn btn--hero-outline" data-action="open-curie" data-q="Quem foram as mulheres mais importantes da ciência na história?">✨ Perguntar à Curie</button>
+    </div>
+    <div class="hero__stats" aria-label="Estatísticas do catálogo">
+      <div class="hero__stat"><span class="hero__stat-number" id="st-total">0</span><span class="hero__stat-label">Pioneiras</span></div>
+      <div class="hero__stat"><span class="hero__stat-number" id="st-areas">0</span><span class="hero__stat-label">Áreas</span></div>
+      <div class="hero__stat"><span class="hero__stat-number" id="st-countries">0</span><span class="hero__stat-label">Países</span></div>
+      <div class="hero__stat"><span class="hero__stat-number" id="st-users">0</span><span class="hero__stat-label">Usuários</span></div>
+    </div>
+  </section>
+  <div class="section">
+    <div class="sec-head"><h2 class="sec-title">Destaques <em>em Evidência</em></h2><button class="sec-btn" data-action="nav" data-page="catalog">Ver todas <span aria-hidden="true">→</span></button></div>
+    <div class="h-scroll" id="feat-row" role="list" aria-label="Pioneiras em destaque"></div>
+  </div>
+  <div class="areas-row">
+    <div class="areas-row__inner">
+      <h2 class="areas-row__title">Explorar por <em>Área</em></h2>
+      <div class="area-chips" id="area-chips-home" style="justify-content:center" role="list" aria-label="Áreas do catálogo"></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="sec-head"><h2 class="sec-title">Adicionadas <em>Recentemente</em></h2><button class="sec-btn" data-action="nav" data-page="catalog">Ver mais <span aria-hidden="true">→</span></button></div>
+    <div class="grid-dense" id="recent-grid" role="list"></div>
+  </div>
+  <div class="section" style="padding-top:0;padding-bottom:3.5rem">
+    <div class="curie-banner" role="complementary" aria-label="Curie IA">
+      <div>
+        <span class="badge badge--curie" style="margin-bottom:.85rem;font-size:.7rem">✨ Inteligência Artificial</span>
+        <h2 class="curie-banner__title">Conheça a <em>Curie IA</em></h2>
+        <p class="curie-banner__text">Nossa IA pesquisa pioneiras em tempo real, responde qualquer pergunta histórica, explica descobertas e sugere novas entradas para o catálogo com dados completos.</p>
+        <div class="curie-banner__actions">
+          <button class="btn btn--curie"       data-action="open-curie">✨ Conversar com Curie</button>
+          <button class="btn btn--rose-outline" data-action="nav" data-page="catalog">Ver Catálogo</button>
+        </div>
+      </div>
+      <div class="curie-banner__emoji" aria-hidden="true">⚗️</div>
+    </div>
+  </div>
+</div><!-- /home -->
+
+<!-- CATALOG -->
+<div id="page-catalog" class="page" role="region" aria-label="Catálogo completo">
+  <div class="page-header">
+    <div class="page-header__inner">
+      <h1 class="page-header__title">Catálogo <em style="font-family:var(--ff);font-style:italic;color:var(--rose)">Completo</em></h1>
+      <p style="color:var(--ink2);font-size:.88rem;margin-top:.3rem">Use a <button class="btn btn--curie btn--sm" data-action="open-curie" style="vertical-align:middle">✨ Curie IA</button> para ir além dos filtros.</p>
+    </div>
+  </div>
+  <div class="catalog-layout">
+    <aside aria-label="Filtros de pesquisa">
+      <div class="catalog-sidebar">
+        <div class="filter-header"><span class="filter-header__label">Filtros</span><button class="filter-header__clear" data-action="clear-filters" aria-label="Limpar todos os filtros">Limpar tudo</button></div>
+        <div class="filter-section"><span class="filter-section__label" id="lbl-area">Área</span><div class="filter-options" id="f-area" role="group" aria-labelledby="lbl-area"></div></div>
+        <div class="filter-section"><span class="filter-section__label" id="lbl-era">Época</span><div class="filter-options" id="f-era" role="group" aria-labelledby="lbl-era"></div></div>
+        <div class="filter-section"><span class="filter-section__label" id="lbl-country">País</span><div class="filter-options" id="f-country" role="group" aria-labelledby="lbl-country"></div></div>
+        <div class="filter-section" id="f-status-sec" hidden><span class="filter-section__label" id="lbl-status">Status</span><div class="filter-options" id="f-status" role="group" aria-labelledby="lbl-status"></div></div>
+      </div>
+    </aside>
+    <section aria-label="Resultados do catálogo">
+      <div class="catalog-toolbar">
+        <div class="catalog-search" role="search">
+          <span class="catalog-search__icon" aria-hidden="true">🔍</span>
+          <label for="cat-search-inp" class="sr-only">Buscar no catálogo</label>
+          <input type="search" id="cat-search-inp" placeholder="Buscar pioneiras..." autocomplete="off">
+        </div>
+        <div class="catalog-toolbar__right">
+          <div class="view-toggle" role="group" aria-label="Modo de visualização">
+            <button class="view-toggle__btn" id="vg-btn" data-action="set-view" data-view="grid" aria-pressed="true" aria-label="Grade">⊞</button>
+            <button class="view-toggle__btn" id="vl-btn" data-action="set-view" data-view="list" aria-pressed="false" aria-label="Lista">☰</button>
+          </div>
+          <button id="sug-btn" class="btn btn--rose btn--sm" data-action="open-suggest" hidden>+ Sugerir</button>
+        </div>
+      </div>
+      <div class="active-filters" id="act-tags" aria-label="Filtros ativos"></div>
+      <p class="catalog-count" role="status" aria-live="polite" id="cat-count"></p>
+      <div class="grid" id="cat-grid" role="list" aria-live="polite" aria-label="Lista de pioneiras"></div>
+      <div class="load-more" id="load-more-wrap"><button class="load-more__btn" data-action="load-more">Carregar mais</button></div>
+    </section>
+  </div>
+</div><!-- /catalog -->
+
+<!-- FAVORITES -->
+<div id="page-favorites" class="page" role="region" aria-label="Favoritos">
+  <div class="page-header"><div class="page-header__inner"><h1 class="page-header__title">Meus <em style="font-family:var(--ff);font-style:italic;color:var(--rose)">Favoritos</em></h1><p style="color:var(--ink2);font-size:.88rem;margin-top:.3rem">Clique em ♡ nos cards para adicionar.</p></div></div>
+  <div class="section" style="padding-top:2rem"><div class="grid" id="fav-grid" role="list"></div></div>
+</div>
+
+<!-- ABOUT -->
+<div id="page-about" class="page" role="region" aria-label="Sobre o projeto">
+  <div class="about-hero"><p class="about-hero__label">✦ Nossa Missão</p><h1 class="about-hero__title">Visibilidade para quem <em>mudou o mundo</em></h1><p class="about-hero__subtitle">Um catálogo educativo colaborativo que resgata e celebra contribuições de mulheres ao longo da história.</p></div>
+  <div class="about-body container">
+    <div class="about-section"><h2>Por que <em>Pioneiras?</em></h2><p>Inúmeras mulheres fizeram descobertas que transformaram a humanidade — mas foram omitidas dos livros didáticos ou tiveram seu trabalho atribuído a homens. Este projeto existe para corrigir essa injustiça.</p><div class="about-quote">"Nunca limite sua visão ao que você acha que as pessoas esperam de você." — Mae Jemison</div></div>
+    <div class="about-section"><h2>A <em>Curie IA</em></h2><p>Nossa IA, nomeada em homenagem à Marie Curie, pesquisa em tempo real, responde perguntas históricas e científicas, e sugere novas pioneiras com dados completos.</p></div>
+    <div class="about-section"><h2>Nossos <em>Valores</em></h2>
+      <div class="values-grid">
+        <div class="value-card"><span class="value-card__icon">📚</span><div class="value-card__title">Educação</div><p class="value-card__desc">Conhecimento acessível para todas as idades.</p></div>
+        <div class="value-card"><span class="value-card__icon">🌍</span><div class="value-card__title">Diversidade</div><p class="value-card__desc">Mulheres de todos os países, etnias e épocas.</p></div>
+        <div class="value-card"><span class="value-card__icon">♿</span><div class="value-card__title">Acessibilidade</div><p class="value-card__desc">WCAG 2.2 AA, teclado, aria, contraste.</p></div>
+        <div class="value-card"><span class="value-card__icon">✨</span><div class="value-card__title">IA Curie</div><p class="value-card__desc">Pesquisa e cataloga com inteligência artificial.</p></div>
+      </div>
+      <div class="about-cta"><h3>Quer contribuir?</h3><p>Crie uma conta e use a Curie para sugerir novas pioneiras ao catálogo.</p><button class="btn btn--rose" data-action="open-auth" data-tab="register">Criar Conta Gratuita</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN -->
+<div id="page-admin" class="page" role="region" aria-label="Painel administrativo">
+  <div class="admin-wrap">
+    <div class="admin-header"><h1 class="admin-header__title">Painel <em>Admin</em></h1><div class="admin-header__actions"><button class="btn btn--curie btn--sm" data-action="open-curie">✨ Curie IA</button><button class="btn btn--rose" data-action="open-disc-modal">+ Nova Pioneira</button></div></div>
+    <div class="admin-tabs" role="tablist">
+      <button class="admin-tab" role="tab" aria-selected="true"  data-action="admin-tab" data-tab="overview">Visão Geral</button>
+      <button class="admin-tab" role="tab" aria-selected="false" data-action="admin-tab" data-tab="pioneers">Pioneiras</button>
+      <button class="admin-tab" role="tab" aria-selected="false" data-action="admin-tab" data-tab="pending">Pendentes</button>
+      <button class="admin-tab" role="tab" aria-selected="false" data-action="admin-tab" data-tab="users">Usuários</button>
+    </div>
+    <div id="tab-overview" class="admin-panel admin-panel--active" role="tabpanel"><div id="a-stats" class="admin-stats"></div><div id="a-recent"></div></div>
+    <div id="tab-pioneers" class="admin-panel" role="tabpanel"><div id="a-pioneers"></div></div>
+    <div id="tab-pending"  class="admin-panel" role="tabpanel"><div id="a-pending"></div></div>
+    <div id="tab-users"    class="admin-panel" role="tabpanel"><div id="a-users"></div></div>
+  </div>
+</div>
+
+</main>
+
+<footer class="footer" role="contentinfo">
+  <div class="footer__logo">✦ Pioneiras</div>
+  <p class="footer__tagline">Descobertas que mudaram o mundo — com IA Curie integrada</p>
+  <nav class="footer__nav" aria-label="Links do rodapé">
+    <button class="footer__nav-item" data-action="nav" data-page="home">Início</button>
+    <button class="footer__nav-item" data-action="nav" data-page="catalog">Catálogo</button>
+    <button class="footer__nav-item" data-action="nav" data-page="about">Sobre</button>
+    <button class="footer__nav-item" data-action="open-curie" style="color:var(--curie)">✨ Curie IA</button>
+  </nav>
+  <p class="footer__copy">© 2025 Pioneiras · WCAG 2.2 AA · Educação de acesso livre</p>
+</footer>
+
+<!-- DETAIL MODAL -->
+<div id="det-overlay" class="overlay" role="dialog" aria-modal="true" aria-label="Detalhes da pioneira">
+  <div class="modal detail-modal" id="det-modal" role="document">
+    <button class="detail-modal__close" data-action="close-detail" aria-label="Fechar">✕</button>
+    <div id="det-content"></div>
+  </div>
+</div>
+
+<!-- AUTH MODAL -->
+<div id="auth-overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+  <div class="modal">
+    <div class="modal__auth-header"><div class="modal__auth-title" id="auth-modal-title">✦ Pioneiras</div><div class="modal__auth-sub">Acesse ou crie sua conta</div></div>
+    <div class="modal__body">
+      <div class="auth-tabs" role="tablist"><button class="auth-tab" role="tab" aria-selected="true" id="at-login" data-action="switch-auth-tab" data-tab="login">Entrar</button><button class="auth-tab" role="tab" aria-selected="false" id="at-reg" data-action="switch-auth-tab" data-tab="register">Cadastrar</button></div>
+      <div id="auth-login-panel" role="tabpanel">
+        <div class="admin-hint">🔑 Admin: <strong>admin@pioneiras.com</strong> / <strong>Admin@2025</strong></div>
+        <div class="form__group"><label class="form__label form__label--required" for="l-email">E-mail</label><input class="form__input" type="email" id="l-email" placeholder="seu@email.com" autocomplete="email"><div class="form__error" id="l-email-err" role="alert"></div></div>
+        <div class="form__group"><label class="form__label form__label--required" for="l-pw">Senha</label><div class="form__pass-wrap"><input class="form__input" type="password" id="l-pw" placeholder="••••••••" autocomplete="current-password"><button class="form__pass-toggle" data-action="toggle-eye" data-target="l-pw" type="button" aria-label="Mostrar senha">👁</button></div><div class="form__error" id="l-pw-err" role="alert"></div></div>
+        <button class="btn btn--rose btn--full" id="login-btn" data-action="do-login">Entrar</button>
+      </div>
+      <div id="auth-reg-panel" role="tabpanel" hidden>
+        <div class="form__row"><div class="form__group"><label class="form__label form__label--required" for="r-fn">Nome</label><input class="form__input" type="text" id="r-fn" autocomplete="given-name"></div><div class="form__group"><label class="form__label form__label--required" for="r-ln">Sobrenome</label><input class="form__input" type="text" id="r-ln" autocomplete="family-name"></div></div>
+        <div class="form__group"><label class="form__label form__label--required" for="r-em">E-mail</label><input class="form__input" type="email" id="r-em" autocomplete="email"><div class="form__error" id="r-em-err" role="alert"></div></div>
+        <div class="form__group"><label class="form__label form__label--required" for="r-pw">Senha</label><div class="form__pass-wrap"><input class="form__input" type="password" id="r-pw" autocomplete="new-password"><button class="form__pass-toggle" data-action="toggle-eye" data-target="r-pw" type="button" aria-label="Mostrar senha">👁</button></div><div class="form__strength-bar"><div class="form__strength-fill" id="s-fill"></div></div><div class="form__hint" id="s-hint">Digite uma senha</div><div class="form__error" id="r-pw-err" role="alert"></div></div>
+        <div class="form__group"><label class="form__label form__label--required" for="r-pw2">Confirmar Senha</label><div class="form__pass-wrap"><input class="form__input" type="password" id="r-pw2" autocomplete="new-password"><button class="form__pass-toggle" data-action="toggle-eye" data-target="r-pw2" type="button" aria-label="Mostrar senha">👁</button></div><div class="form__error" id="r-pw2-err" role="alert"></div></div>
+        <button class="btn btn--rose btn--full" id="reg-btn" data-action="do-register">Criar Conta</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DISC FORM MODAL -->
+<div id="disc-overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="disc-form-title">
+  <div class="modal modal--lg">
+    <div class="modal__header"><h2 class="modal__title" id="disc-form-title">Nova Pioneira</h2><div style="display:flex;gap:.5rem;align-items:center"><button class="btn btn--curie btn--sm" data-action="curie-fill">✨ Curie</button><button class="modal__close" data-action="close-disc-modal" aria-label="Fechar">✕</button></div></div>
+    <div class="modal__body">
+      <input type="hidden" id="disc-id">
+      <div class="form__row"><div class="form__group"><label class="form__label form__label--required" for="d-name">Nome completo</label><input class="form__input" type="text" id="d-name"><div class="form__error" id="d-name-err" role="alert"></div></div><div class="form__group"><label class="form__label form__label--required" for="d-country">País</label><input class="form__input" type="text" id="d-country"><div class="form__error" id="d-country-err" role="alert"></div></div></div>
+      <div class="form__row">
+        <div class="form__group"><label class="form__label form__label--required" for="d-area">Área</label><select class="form__input form__input--select" id="d-area"><option value="">Selecionar...</option><option>Ciência</option><option>Tecnologia</option><option>Medicina</option><option>Matemática</option><option>Física</option><option>Meio Ambiente</option><option>Educação</option><option>Artes</option><option>Outra</option></select><div class="form__error" id="d-area-err" role="alert"></div></div>
+        <div class="form__group"><label class="form__label" for="d-era">Época</label><select class="form__input form__input--select" id="d-era"><option value="">Selecionar...</option><option>Antiguidade</option><option>Século XVI</option><option>Século XVII</option><option>Século XVIII</option><option>Século XIX</option><option>Século XIX-XX</option><option>Século XX</option><option>Século XX-XXI</option><option>Século XXI</option></select></div>
+      </div>
+      <div class="form__row"><div class="form__group"><label class="form__label form__label--required" for="d-year">Ano</label><input class="form__input" type="number" id="d-year"><div class="form__error" id="d-year-err" role="alert"></div></div><div class="form__group"><label class="form__label" for="d-icon">Emoji</label><input class="form__input" type="text" id="d-icon" maxlength="4" placeholder="⚗️"></div></div>
+      <div class="form__group"><label class="form__label" for="d-photo">URL da Foto (Wikipedia)</label><input class="form__input" type="url" id="d-photo" placeholder="https://upload.wikimedia.org/..."></div>
+      <div class="form__group"><label class="form__label form__label--required" for="d-disc">Descoberta (resumo)</label><input class="form__input" type="text" id="d-disc"><div class="form__error" id="d-disc-err" role="alert"></div></div>
+      <div class="form__group"><label class="form__label form__label--required" for="d-bio">Biografia</label><textarea class="form__input form__input--textarea" id="d-bio" rows="3"></textarea><div class="form__error" id="d-bio-err" role="alert"></div></div>
+      <div class="form__group"><label class="form__label form__label--required" for="d-detail">Detalhes da descoberta</label><textarea class="form__input form__input--textarea" id="d-detail" rows="3"></textarea><div class="form__error" id="d-detail-err" role="alert"></div></div>
+      <div class="form__group"><label class="form__label form__label--required" for="d-impact">Impacto</label><textarea class="form__input form__input--textarea" id="d-impact" rows="2"></textarea><div class="form__error" id="d-impact-err" role="alert"></div></div>
+      <div class="form__group"><label class="form__label" for="d-quote">Citação famosa</label><input class="form__input" type="text" id="d-quote"></div>
+      <div class="form__group"><label class="form__label" for="d-tags">Tags (separadas por vírgula)</label><input class="form__input" type="text" id="d-tags" placeholder="Nobel, Física, Radioatividade"></div>
+      <div class="form__group"><label class="form__label" for="d-featured">Destacar na home?</label><select class="form__input form__input--select" id="d-featured" style="width:auto"><option value="false">Não</option><option value="true">Sim</option></select></div>
+    </div>
+    <div class="modal__footer"><button class="btn btn--ghost" data-action="close-disc-modal">Cancelar</button><button class="btn btn--rose" data-action="save-disc">Salvar</button></div>
+  </div>
+</div>
+
+<!-- SUGGEST MODAL -->
+<div id="sug-overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="sug-title">
+  <div class="modal" style="max-width:500px">
+    <div class="modal__header"><h2 class="modal__title" id="sug-title">✦ Sugerir Pioneira</h2><button class="modal__close" data-action="close-suggest" aria-label="Fechar">✕</button></div>
+    <div class="modal__body">
+      <p style="font-size:.84rem;color:var(--muted);margin-bottom:1.25rem">Sua sugestão será revisada. Ou use <button class="btn btn--curie btn--sm" data-action="open-curie" style="vertical-align:middle">✨ Curie IA</button> para pesquisar.</p>
+      <div class="form__group"><label class="form__label form__label--required" for="s-name">Nome</label><input class="form__input" type="text" id="s-name"></div>
+      <div class="form__row"><div class="form__group"><label class="form__label form__label--required" for="s-area">Área</label><select class="form__input form__input--select" id="s-area"><option value="">Selecionar</option><option>Ciência</option><option>Tecnologia</option><option>Medicina</option><option>Matemática</option><option>Física</option><option>Meio Ambiente</option><option>Educação</option><option>Artes</option><option>Outra</option></select></div><div class="form__group"><label class="form__label form__label--required" for="s-country">País</label><input class="form__input" type="text" id="s-country"></div></div>
+      <div class="form__group"><label class="form__label form__label--required" for="s-disc">Descoberta</label><input class="form__input" type="text" id="s-disc"></div>
+      <div class="form__group"><label class="form__label form__label--required" for="s-desc">Descrição</label><textarea class="form__input form__input--textarea" id="s-desc" rows="3"></textarea></div>
+    </div>
+    <div class="modal__footer"><button class="btn btn--ghost" data-action="close-suggest">Cancelar</button><button class="btn btn--rose" data-action="save-sug">Enviar Sugestão</button></div>
+  </div>
+</div>
+
+<!-- PROFILE MODAL -->
+<div id="prof-overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="prof-title">
+  <div class="modal">
+    <div class="modal__header"><h2 class="modal__title" id="prof-title">Meu Perfil</h2><button class="modal__close" data-action="close-profile" aria-label="Fechar">✕</button></div>
+    <div class="modal__body">
+      <div style="text-align:center;margin-bottom:1.4rem"><div id="prof-av-big" class="user-avatar user-avatar--lg" aria-hidden="true"></div><div id="prof-name-big" style="font-family:var(--ff);font-size:1.1rem;font-weight:700"></div><div id="prof-email-big" style="font-size:.8rem;color:var(--muted)"></div><span id="prof-role-big" class="badge badge--rose" style="margin-top:.4rem"></span></div>
+      <div class="form__row"><div class="form__group"><label class="form__label" for="pe-fn">Nome</label><input class="form__input" type="text" id="pe-fn"></div><div class="form__group"><label class="form__label" for="pe-ln">Sobrenome</label><input class="form__input" type="text" id="pe-ln"></div></div>
+      <div class="form__group"><label class="form__label" for="pe-pw">Nova senha <span style="font-weight:400;color:var(--muted)">(opcional)</span></label><div class="form__pass-wrap"><input class="form__input" type="password" id="pe-pw" placeholder="Deixe em branco para manter"><button class="form__pass-toggle" data-action="toggle-eye" data-target="pe-pw" type="button" aria-label="Mostrar senha">👁</button></div></div>
+    </div>
+    <div class="modal__footer"><button class="btn btn--ghost" data-action="close-profile">Cancelar</button><button class="btn btn--rose" data-action="save-profile">Salvar</button></div>
+  </div>
+</div>
+
+<!-- CURIE AI -->
+<div class="curie-fab-wrap" aria-label="Assistente Curie IA" role="complementary">
+  <div class="curie-panel" id="curie-panel" role="dialog" aria-modal="false" aria-label="Chat com Curie IA">
+    <div class="curie-header">
+      <div class="curie-header__left"><div class="curie-avatar" aria-hidden="true">⚗️</div><div><div class="curie-header__name">Curie IA</div><div class="curie-header__status">Online · pesquisa em tempo real</div></div></div>
+      <div class="curie-header__right"><button class="curie-header__btn" data-action="clear-curie" aria-label="Limpar conversa" title="Limpar">🗑</button><button class="curie-header__btn" data-action="close-curie" aria-label="Fechar Curie">✕</button></div>
+    </div>
+    <div class="curie-messages" id="curie-msgs" role="log" aria-live="polite" aria-relevant="additions" aria-label="Conversa com Curie"></div>
+    <div class="curie-chips"><div class="curie-chips__inner" role="group" aria-label="Perguntas rápidas">
+      <button class="quick-chip" data-action="quick-send" data-q="Pesquise uma pioneira brasileira pouco conhecida com detalhes completos">🇧🇷 Pioneira brasileira</button>
+      <button class="quick-chip" data-action="quick-send" data-q="Qual foi a maior descoberta feita por uma mulher na história da medicina?">🏆 Maior descoberta</button>
+      <button class="quick-chip" data-action="quick-send" data-q="Sugira uma nova pioneira para catalogar com todos os dados necessários">✦ Sugerir nova</button>
+      <button class="quick-chip" data-action="quick-send" data-q="Quem foram as mulheres que ganharam o Nobel e o que descobriram?">🥇 Nobels femininos</button>
+      <button class="quick-chip" data-action="quick-send" data-q="Me conte sobre uma pioneira africana ou latino-americana pouco conhecida">🌍 África / América</button>
+    </div></div>
+    <div class="curie-input-wrap"><div class="curie-form">
+      <label for="curie-inp" class="sr-only">Mensagem para Curie</label>
+      <textarea class="curie-textarea" id="curie-inp" placeholder="Pergunte qualquer coisa sobre pioneiras..." rows="1" aria-label="Mensagem para Curie"></textarea>
+      <button class="curie-send" id="curie-send-btn" data-action="send-curie" aria-label="Enviar mensagem" disabled>➤</button>
+    </div></div>
+  </div>
+  <button class="curie-fab" id="curie-fab" data-action="toggle-curie" aria-label="Abrir Curie IA" aria-expanded="false" aria-controls="curie-panel">
+    <span aria-hidden="true">⚗️</span><span class="curie-online" aria-hidden="true"></span>
+  </button>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

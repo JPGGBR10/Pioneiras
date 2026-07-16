@@ -1,0 +1,28 @@
+:root{
+  --rose:#8B1A4A;--rose2:#A0235A;--rose-l:#FDF0F5;
+  --gold:#B5850A;--gold-l:#FDF8EC;
+  --curie:#4C1D95;--curie2:#6D28D9;--curie-l:#F3EFFE;
+  --green:#1A6B3C;--green-l:#E8F5EE;
+  --red:#C0392B;--red-l:#FDECEA;
+  --ink:#1A0D12;--ink2:#4A2D38;--muted:#8A6A76;
+  --cream:#FAF6F0;--cream2:#F2EBE3;--cream3:#EAE0D5;
+  --card:#FFF;--border:#E8D8DF;--border2:#D4BEC8;
+  --shadow-sm:0 1px 6px rgba(26,13,18,.06),0 4px 20px rgba(26,13,18,.08);
+  --shadow-lg:0 8px 40px rgba(26,13,18,.14);
+  --ff:'Playfair Display',Georgia,serif;
+  --fb:'Inter',-apple-system,sans-serif;
+  --r:10px;--rl:18px;--rx:28px;
+  --dur:.2s;--ease:cubic-bezier(.4,0,.2,1);--tr:var(--dur) var(--ease);
+  --max:1320px;
+}
+[data-theme=dark]{
+  --rose:#E8669A;--rose2:#F080B0;--rose-l:#2A0D1C;
+  --gold:#D4A843;--gold-l:#1A1000;
+  --curie:#A78BFA;--curie2:#C4B5FD;--curie-l:#1E0F35;
+  --green:#27AE60;--green-l:#0D2B1A;
+  --ink:#F5EDE4;--ink2:#C8A882;--muted:#7A6070;
+  --cream:#120A0E;--cream2:#1C1218;--cream3:#251820;
+  --card:#1E1215;--border:#2E1C24;--border2:#3D2632;
+  --shadow-sm:0 1px 6px rgba(0,0,0,.3),0 4px 20px rgba(0,0,0,.45);
+  --shadow-lg:0 8px 40px rgba(0,0,0,.6);
+}
